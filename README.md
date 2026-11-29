@@ -1,5 +1,17 @@
 # Project 4: Java GUI
 
+## Run the trip map
+
+Extract the project and double-click `run-project4.cmd` on Windows. The launcher uses a Java JDK 17 or newer. It compiles the source and opens the Swing window. In Eclipse, import the folder as an existing project and run `src/Driver.java` as a Java Application with the project folder as the working directory.
+
+Select 15, 30, 60, or 90 seconds, choose whether to include stops, and click **Play / Restart**. The checkbox starts unchecked. **Play / Restart** reads the current settings and clears any previous trail, including when a run is still playing. Edit `student-name.txt` to change the name in the title.
+
+`Driver.java` loads the GPS data with `TripPoint` and uses its first stop-detection method. A Swing timer uses elapsed time to select the current GPS point. `RouteMap.java` converts latitude and longitude to pixels, draws lines between the points reached so far, and draws the raccoon at the current point. The bundled map covers the supplied trip and works offline.
+
+Map services and data available from U.S. Geological Survey, National Geospatial Program. The `assets/route-basemap.png` image is a [USGSTopo export](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer) in EPSG:4326 with bounds `-119,28.5,-95,40.5`.
+
+## Starter assignment
+
 In Project 4, you will be implementing a map GUI for the triplog dataset which we have been working with over the course of the semester. Last project, you implemented a couple methods of stop detection in order to remove excess points. Now it is time to plot those points on a map and do a simple animation of the path. You will be given a completed TripPoint class (you should not have to edit this class at all). Your task will be to create any classes or methods required in order to implement the GUI map and components as well as the simple animation. To help you, an outline of the steps required is provided in the Driver.java class. You are not required to follow the outline. 
 
 ## Mapping Libraries
