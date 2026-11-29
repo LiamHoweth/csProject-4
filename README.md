@@ -4,7 +4,7 @@
 
 Extract the project and double-click `run-project4.cmd` on Windows. The launcher uses a Java JDK 17 or newer. It compiles the source and opens the Swing window. In Eclipse, import the folder as an existing project and run `src/Driver.java` as a Java Application with the project folder as the working directory.
 
-Select 15, 30, 60, or 90 seconds, choose whether to include stops, and click **Play / Restart**. The checkbox starts unchecked. **Play / Restart** reads the current settings and clears any previous trail, including when a run is still playing. Edit `student-name.txt` to change the name in the title.
+The window has a fixed size and shows the entire route area. Select 15, 30, 60, or 90 seconds, choose whether to include stops, and click **Play / Restart**. The checkbox starts unchecked. **Play / Restart** reads the current settings and clears any previous trail, including when a run is still playing. Edit `student-name.txt` to change the name in the title.
 
 `Driver.java` loads the GPS data with `TripPoint` and uses its first stop-detection method. A Swing timer uses elapsed time to select the current GPS point. `RouteMap.java` converts latitude and longitude to pixels, draws lines between the points reached so far, and draws the raccoon at the current point. The bundled map covers the supplied trip and works offline.
 

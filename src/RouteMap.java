@@ -11,6 +11,9 @@ import javax.swing.JPanel;
 
 @SuppressWarnings("serial")
 class RouteMap extends JPanel {
+    private static final int MAP_WIDTH = 960;
+    private static final int MAP_HEIGHT = 480;
+
     // Longitude and latitude at the edges of the included map image.
     private static final double WEST = -119;
     private static final double EAST = -95;
@@ -25,7 +28,7 @@ class RouteMap extends JPanel {
     RouteMap(BufferedImage basemap, BufferedImage raccoon) {
         this.basemap = basemap;
         this.raccoon = raccoon;
-        setPreferredSize(new Dimension(1080, 540));
+        setPreferredSize(new Dimension(MAP_WIDTH, MAP_HEIGHT));
         getAccessibleContext().setAccessibleName("Trip route map");
     }
 
@@ -44,11 +47,8 @@ class RouteMap extends JPanel {
         super.paintComponent(graphics);
         Graphics2D g = (Graphics2D) graphics.create();
         try {
-            int width = Math.min(getWidth(), 2 * getHeight());
-            int height = width / 2;
-            g.translate((getWidth() - width) / 2, (getHeight() - height) / 2);
             g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            g.drawImage(basemap, 0, 0, width, height, null);
+            g.drawImage(basemap, 0, 0, MAP_WIDTH, MAP_HEIGHT, null);
             if (route.isEmpty()) {
                 return;
             }
@@ -56,12 +56,12 @@ class RouteMap extends JPanel {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g.setStroke(new BasicStroke(4, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.setColor(new Color(24, 76, 190));
-            int x = mapX(route.get(0), width);
-            int y = mapY(route.get(0), height);
+            int x = mapX(route.get(0));
+            int y = mapY(route.get(0));
             for (int index = 1; index <= currentPoint; index++) {
                 TripPoint point = route.get(index);
-                int nextX = mapX(point, width);
-                int nextY = mapY(point, height);
+                int nextX = mapX(point);
+                int nextY = mapY(point);
                 g.drawLine(x, y, nextX, nextY);
                 x = nextX;
                 y = nextY;
@@ -72,11 +72,11 @@ class RouteMap extends JPanel {
         }
     }
 
-    private int mapX(TripPoint point, int width) {
-        return (int) Math.round((point.getLon() - WEST) / (EAST - WEST) * width);
+    private int mapX(TripPoint point) {
+        return (int) Math.round((point.getLon() - WEST) / (EAST - WEST) * MAP_WIDTH);
     }
 
-    private int mapY(TripPoint point, int height) {
-        return (int) Math.round((NORTH - point.getLat()) / (NORTH - SOUTH) * height);
+    private int mapY(TripPoint point) {
+        return (int) Math.round((NORTH - point.getLat()) / (NORTH - SOUTH) * MAP_HEIGHT);
     }
 }

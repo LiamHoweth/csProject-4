@@ -1,5 +1,4 @@
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -52,15 +51,10 @@ public class Driver {
         JComboBox<Integer> duration = new JComboBox<>(new Integer[] {15, 30, 60, 90});
         JCheckBox includeStops = new JCheckBox("Include stops");
         JButton play = new JButton("Play / Restart");
-        JLabel status = new JLabel("Ready");
-        JLabel elapsedTime = new JLabel(" ");
-
         play.addActionListener(event -> {
-            boolean showStops = includeStops.isSelected();
-            List<TripPoint> route = showStops ? fullTrip : movingTrip;
+            List<TripPoint> route = includeStops.isSelected() ? fullTrip : movingTrip;
             int seconds = (Integer) duration.getSelectedItem();
-            String mode = showStops ? "Stops included" : "Stops excluded";
-            startPlayback(map, route, seconds, mode, status, elapsedTime);
+            startPlayback(map, route, seconds);
         });
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
@@ -71,44 +65,34 @@ public class Driver {
         controls.add(includeStops);
         controls.add(play);
 
-        JPanel footer = new JPanel(new BorderLayout(12, 5));
-        footer.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
-        footer.add(status, BorderLayout.CENTER);
-        footer.add(elapsedTime, BorderLayout.EAST);
-        footer.add(new JLabel("Map services and data available from U.S. Geological Survey, National Geospatial Program."),
-                BorderLayout.SOUTH);
+        JLabel mapCredit = new JLabel("Map services and data available from U.S. Geological Survey, National Geospatial Program.");
+        mapCredit.setBorder(BorderFactory.createEmptyBorder(6, 12, 6, 12));
 
         JFrame window = new JFrame("Project 4 | Trip Map - " + name);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.getRootPane().setDefaultButton(play);
         window.add(controls, BorderLayout.NORTH);
         window.add(map, BorderLayout.CENTER);
-        window.add(footer, BorderLayout.SOUTH);
-        window.setMinimumSize(new Dimension(680, 390));
+        window.add(mapCredit, BorderLayout.SOUTH);
+        window.setResizable(false);
         window.pack();
         window.setLocationRelativeTo(null);
         return window;
     }
 
-    private void startPlayback(RouteMap map, List<TripPoint> route, int seconds, String mode,
-            JLabel status, JLabel elapsedTime) {
+    private void startPlayback(RouteMap map, List<TripPoint> route, int seconds) {
         if (animation != null) {
             animation.stop();
         }
         map.startRoute(route);
-        String routeInfo = mode + "  |  " + route.size() + " GPS points";
-        status.setText("Playing  |  " + routeInfo);
-        elapsedTime.setText("0 / " + seconds + " s");
         long startTime = System.nanoTime();
 
         animation = new Timer(20, event -> {
             double elapsed = (System.nanoTime() - startTime) / 1_000_000_000.0;
             double progress = Math.min(elapsed / seconds, 1);
             map.showThrough((int) (progress * (route.size() - 1)));
-            elapsedTime.setText(Math.min((int) elapsed, seconds) + " / " + seconds + " s");
             if (progress == 1) {
                 ((Timer) event.getSource()).stop();
-                status.setText("Complete  |  " + routeInfo);
             }
         });
         animation.start();
